@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The index one and exponent parameter zero are both included. A negative k would give a negative exponent, for which a modular inverse is not available for all n.",
+      "clause": "domains-and-quantifiers",
+      "conclusion": "The quantifiers govern the same single residue equality in both branches, with the right hand side chosen by the odd-prime test.",
+      "definitions": "The inclusive lower bounds identify the index set of the sequence and the parameter set for ordinary positive odd integer powers.",
+      "dependencies": "The binders and index premise only use the natural number type and order imported from Mathlib. No auxiliary premise narrows n or k.",
+      "hypotheses": "The index bound is the explicit premise 1 ≤ n. The exponent-parameter bound is built into the natural type of k, so no extra premise is required.",
+      "nonvacuity": "The pair n = 1 and k = 0 satisfies both bounds, has modulus one and gives a genuine instance of the universal equality.",
+      "quantifiers": "For every integer n at least one and every integer k at least zero, there is exactly one corresponding pair of Lean naturals. The universal arrows quantify both parameters independently.",
+      "scope_and_credit": "The index starts at one in A119690 OFFSET. Layman wrote “for any integer k” in 2010, and Foltz’s 2026 proof explicitly uses k ≥ 0. The reviewed scope is ordinary positive odd powers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the modulus is one and the remainder is defined and zero. At k = 0 the exponent is one and gives the underlying A119690 sequence.",
+      "clause": "triangular-modulus-and-odd-power",
+      "conclusion": "The Lean left hand side is the least nonnegative residue of (n!) raised to 2k+1 modulo the frozen manuscript’s T_n.",
+      "definitions": "Nat.factorial denotes n!, ^ uses the exponent 2 * k + 1, and % is natural remainder. Division by two in the triangular modulus is exact since consecutive integers have even product.",
+      "dependencies": "The target defines the triangular modulus directly using Mathlib natural arithmetic. It depends on neither an imported OEIS function nor a separate modular convention.",
+      "hypotheses": "Since n is at least one the triangular modulus is positive, and every natural k gives a positive odd exponent. These facts follow from the binders and premise.",
+      "nonvacuity": "For n = 2 and k = 0, the modulus is three and the residue is two, so the left hand side is a genuine nonzero residue on the allowed domain.",
+      "quantifiers": "For each pair in the universal domain, the left hand side takes one ordinary factorial power and its least nonnegative residue modulo the modulus for that index.",
+      "scope_and_credit": "The A119690 NAME gives the base factorial residue and Layman’s July 2010 comment changes the exponent to 2k+1. The entry’s FORMULA covers the embedded k = 0 case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest successor satisfying the branch is three at n = 2. In this branch n is at least two, so n is strictly less than n(n+1)/2 as required of a remainder.",
+      "clause": "odd-prime-residue",
+      "conclusion": "When the condition holds the canonical remainder equals n. The manuscript and Lean both assert the remainder equality, rather than only a congruence.",
+      "definitions": "The conjunction Nat.Prime (n + 1) ∧ Odd (n + 1) is the manuscript’s odd-prime condition on n+1. The branch value is the natural index n.",
+      "dependencies": "The conditional in Target uses the Mathlib natural prime and odd predicates. Foltz’s written verification invokes Wilson’s theorem and the Chinese remainder theorem for this branch.",
+      "hypotheses": "In addition to the outer domain bounds, the branch requires primality and oddness of n+1. The prime two therefore belongs to the other branch.",
+      "nonvacuity": "The branch is realized at n = 2 and k = 0, where the result is two modulo three and the hypothesis holds.",
+      "quantifiers": "For every allowed n and k, the first branch applies exactly when the successor of n is both prime and odd, with no further restriction on k.",
+      "scope_and_credit": "Layman’s 2010 “one less than an odd prime” is exactly the tested condition. Foltz supplies the positive odd-power proof and Trureturing gives the fixed formal statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the successor two is an even prime and the modulus is one, so this boundary index correctly has residue zero.",
+      "clause": "other-residue",
+      "conclusion": "The value zero is the entire asserted remainder in the other cases, matching the second row of the frozen display formula.",
+      "definitions": "The Lean else covers every failure of the odd-prime predicate, including a prime successor of two, an even composite successor, and an odd composite successor.",
+      "dependencies": "Foltz cites A069268 for the triangular divisibility in this branch. The fixed Lean file includes its own corresponding divisibility lemma and the target itself assumes no divisibility.",
+      "hypotheses": "The outer index and exponent bounds still apply. The only branch-specific condition is failure of the conjunction of primality and oddness.",
+      "nonvacuity": "This branch is attained at n = 1 and k = 0. It is also attained with modulus greater than one at n = 3 and k = 0, where 6 modulo 6 is zero.",
+      "quantifiers": "For each allowed pair whose successor fails the conjunction, the else branch is mandatory and is present for every exponent parameter k.",
+      "scope_and_credit": "Layman’s 2010 comment explicitly assigns zero otherwise. Foltz’s proof and the Trureturing theorem cover this branch and the odd-prime branch for the same universal domain.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "97060a048ca523b9fc0ccd70d0f76fe4566b90db3a0f2e0a16fd62c8c6255572",
+  "repository": "lean4human/L4H-20261210-150825-8CC2-oeis-a119690-layman-odd-power-factorial-residue",
+  "reviewer_operation": "site-review-mwLe5E7fZg3zg2ss5Kp1Y7qbdd1pucHeMCyIzpDP4XM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Target jointly cover the entire positive odd-power interpretation of Layman’s dated A119690 comment: index domain, exponent domain, factorial power, exact triangular modulus, remainder and both exhaustive branches. A119690 OFFSET supplies the positive index and Foltz’s dated written proof explicitly confirms the nonnegative exponent parameter. The frozen assumptions preserve the wording “for any integer k” and make the restriction transparent. The first-power formula is included at k = 0, the observation that the sequence values are even follows from it, and the A175567 link is to a different sequence. Foltz’s proof and the fixed Trureturing theorem each cover the entire frozen proposition in the proving direction.",
+  "source_digest": "b2d70639dc08e19f5e8e26ba18554139ffd73068a725d24568b96b5732d94940",
+  "target_id": "proposition"
+}

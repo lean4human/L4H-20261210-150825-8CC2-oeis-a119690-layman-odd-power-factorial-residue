@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of integers $n\\ge 1$ and $k\\ge 0$, put $T_n=n(n+1)/2$.",
+      "id": "domains-and-quantifiers",
+      "lean_fragment": "∀ n k : ℕ, 1 ≤ n →\n    n.factorial ^ (2 * k + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(n!)^{2k+1}\\bmod T_n = \\begin{cases}",
+      "id": "triangular-modulus-and-odd-power",
+      "lean_fragment": "n.factorial ^ (2 * k + 1) % (n * (n + 1) / 2) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n & \\text{if } n+1 \\text{ is an odd prime}",
+      "id": "odd-prime-residue",
+      "lean_fragment": "if Nat.Prime (n + 1) ∧ Odd (n + 1) then n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "  0 & \\text{otherwise}.\n\\end{cases}",
+      "id": "other-residue",
+      "lean_fragment": "if Nat.Prime (n + 1) ∧ Odd (n + 1) then n else 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ac6967d1644351a1070035482e08cf8be3989f96",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target quantifies over the sequence index and the exponent parameter and specifies the exact least nonnegative residue in both cases.",
+      "credit": "John W. Layman proposed the extension in 2010. Paolo P. Lava and Giorgio Balzarotti contributed the sequence entry. Scott M. Foltz supplied the written proof in 2026, and Trureturing formalized the reviewed claim.",
+      "motivation": "The first-power case in OEIS A119690 suggests asking whether the same remainder classification persists for every positive odd factorial power.",
+      "statement": "For every pair of integers $n\\ge 1$ and $k\\ge 0$, put $T_n=n(n+1)/2$. Show that the least nonnegative residue satisfies\n\n$$\n(n!)^{2k+1}\\bmod T_n = \\begin{cases}\n  n & \\text{if } n+1 \\text{ is an odd prime}, \\\\\n  0 & \\text{otherwise}.\n\\end{cases}\n$$",
+      "title": "Layman’s conjecture on odd powers of factorials in OEIS A119690"
+    },
+    "zh": {
+      "contribution": "冻结命题同时量化数列下标和指数参数，并为奇素数条件成立与不成立两种情形分别指定最小非负余数。",
+      "credit": "John W. Layman 于 2010 年提出推广，Paolo P. Lava 与 Giorgio Balzarotti 提交数列条目。Scott M. Foltz 于 2026 年给出书面证明，Trureturing 提供固定的形式化证明。",
+      "motivation": "OEIS A119690 给出阶乘一次幂的余数公式，由此可以询问该分类是否适用于阶乘的每个正奇次幂。",
+      "statement": "对任意整数 $n\\ge 1$ 和 $k\\ge 0$，令 $T_n=n(n+1)/2$。证明最小非负余数满足\n\n$$\n(n!)^{2k+1}\\bmod T_n = \\begin{cases}\n  n & \\text{若 } n+1 \\text{ 是奇素数}, \\\\\n  0 & \\text{其他情形}.\n\\end{cases}\n$$",
+      "title": "Layman 关于阶乘奇次幂余数的猜想（OEIS A119690）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-150825-8CC2-oeis-a119690-layman-odd-power-factorial-residue",
+  "review_scope": {
+    "boundary_cases": "For n = 1 the modulus is one and the otherwise residue is zero. The first odd-prime branch occurs at n = 2. The exponent parameter zero gives the base sequence.",
+    "correspondence": {
+      "conclusion": "The residue equals n exactly in the branch where n+1 is an odd prime. The value in every other case is zero, including when n+1 is two.",
+      "correspondence": "The universal binders, positive-index premise, natural factorial power, remainder operation and two-way conditional in Target encode the domains and equality of the frozen manuscript.",
+      "definitions": "The factorial is ordinary natural factorial, the exponent is 2k+1, the modulus is the exact triangular integer n(n+1)/2, and the remainder chosen is the least nonnegative one.",
+      "hypotheses": "The index is an integer at least one and the exponent parameter is an integer at least zero. Both become Lean naturals, with a separate lower bound only for n.",
+      "reviewer": "site-review-mwLe5E7fZg3zg2ss5Kp1Y7qbdd1pucHeMCyIzpDP4XM",
+      "scope": "The supported claim concerns every positive odd exponent and includes the first-power case. Negative exponents and the linked factorial-square sequence A175567 are outside this target.",
+      "source_statement": "A119690 COMMENTS, Layman, July 12, 2010, poses the odd-power extension of FORMULA. OFFSET starts at one and Foltz’s September 24, 2026 proof specifies k ≥ 0."
+    },
+    "dependencies": "Target imports Mathlib. The cited Trureturing theorem has the same proposition and a proof using Mathlib and its own divisibility lemma. Production elaboration and proof validation are separate checks.",
+    "domains": "Representing the admitted integers by naturals preserves the index and exponent parameter sets. The natural product of consecutive integers makes the division exact.",
+    "nonvacuity": "The premise is satisfied at n = 1 and n = 2 with k = 0, yielding respectively the zero branch and odd-prime branch.",
+    "preparer": "site-publication-ac6967d1644351a1070035482e08cf8be3989f96",
+    "reviewer": "site-review-mwLe5E7fZg3zg2ss5Kp1Y7qbdd1pucHeMCyIzpDP4XM",
+    "source_sha256": "b2d70639dc08e19f5e8e26ba18554139ffd73068a725d24568b96b5732d94940",
+    "target_digest": "f03e382439332f478d0ef5a44c5eeff036003cd5beab38e21c777f37762cec8f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "John W. Layman"
+    ],
+    "locator": "OEIS A119690, COMMENTS, John W. Layman’s July 12, 2010 comment beginning “It appears that”. The starting index is 1 (OFFSET).",
+    "path": "README.md",
+    "prior_credit": "The entry’s FORMULA gives the $k=0$ case. Layman conjectured the extension to all odd powers on July 12, 2010. Scott M. Foltz gave a proof for every $k\\ge 0$ in COMMENTS on September 24, 2026. The fixed TrureTuring theorem proves the same residue formula for all $n\\ge 1$ and $k\\ge 0$.",
+    "revision": "ac6967d1644351a1070035482e08cf8be3989f96",
+    "sha256": "b2d70639dc08e19f5e8e26ba18554139ffd73068a725d24568b96b5732d94940"
+  },
+  "source_digest": "b2d70639dc08e19f5e8e26ba18554139ffd73068a725d24568b96b5732d94940",
+  "sources": {
+    "README.md": {
+      "sha256": "b2d70639dc08e19f5e8e26ba18554139ffd73068a725d24568b96b5732d94940"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, 1 ≤ n →\n    n.factorial ^ (2 * k + 1) % (n * (n + 1) / 2) =\n      if Nat.Prime (n + 1) ∧ Odd (n + 1) then n else 0\n",
+    "state": "preparing",
+    "target_digest": "f03e382439332f478d0ef5a44c5eeff036003cd5beab38e21c777f37762cec8f"
+  },
+  "target_id": "proposition"
+}
