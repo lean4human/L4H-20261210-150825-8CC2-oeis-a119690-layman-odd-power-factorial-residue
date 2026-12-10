@@ -24,6 +24,30 @@
           "value": "该公式给出阶乘的所有正奇次幂对相应三角数取模时的余数分类。"
         }
       },
+      "review": {
+        "boundary_cases": "For n = 1 the modulus is one and the otherwise residue is zero. The first odd-prime branch occurs at n = 2. The exponent parameter zero gives the base sequence.",
+        "correspondence": {
+          "conclusion": "The residue equals n exactly in the branch where n+1 is an odd prime. The value in every other case is zero, including when n+1 is two.",
+          "correspondence": "The universal binders, positive-index premise, natural factorial power, remainder operation and two-way conditional in Target encode the domains and equality of the frozen manuscript.",
+          "definitions": "The factorial is ordinary natural factorial, the exponent is 2k+1, the modulus is the exact triangular integer n(n+1)/2, and the remainder chosen is the least nonnegative one.",
+          "hypotheses": "The index is an integer at least one and the exponent parameter is an integer at least zero. Both become Lean naturals, with a separate lower bound only for n.",
+          "reviewer": "site-review-mwLe5E7fZg3zg2ss5Kp1Y7qbdd1pucHeMCyIzpDP4XM",
+          "scope": "The supported claim concerns every positive odd exponent and includes the first-power case. Negative exponents and the linked factorial-square sequence A175567 are outside this target.",
+          "source_statement": "A119690 COMMENTS, Layman, July 12, 2010, poses the odd-power extension of FORMULA. OFFSET starts at one and Foltz’s September 24, 2026 proof specifies k ≥ 0."
+        },
+        "dependencies": "Target imports Mathlib. The cited Trureturing theorem has the same proposition and a proof using Mathlib and its own divisibility lemma. Production elaboration and proof validation are separate checks.",
+        "domains": "Representing the admitted integers by naturals preserves the index and exponent parameter sets. The natural product of consecutive integers makes the division exact.",
+        "evidence": {
+          "audit_sha256": "9ad132e5b31bbc5853315622439f1219576c2cd4091214c6150fbb6c1938defc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "97060a048ca523b9fc0ccd70d0f76fe4566b90db3a0f2e0a16fd62c8c6255572"
+        },
+        "nonvacuity": "The premise is satisfied at n = 1 and n = 2 with k = 0, yielding respectively the zero branch and odd-prime branch.",
+        "preparer": "site-publication-ac6967d1644351a1070035482e08cf8be3989f96",
+        "reviewer": "site-review-mwLe5E7fZg3zg2ss5Kp1Y7qbdd1pucHeMCyIzpDP4XM",
+        "source_sha256": "b2d70639dc08e19f5e8e26ba18554139ffd73068a725d24568b96b5732d94940",
+        "target_digest": "f03e382439332f478d0ef5a44c5eeff036003cd5beab38e21c777f37762cec8f"
+      },
       "source": {
         "authors": [
           "John W. Layman"
@@ -34,7 +58,7 @@
         "revision": "ac6967d1644351a1070035482e08cf8be3989f96",
         "sha256": "b2d70639dc08e19f5e8e26ba18554139ffd73068a725d24568b96b5732d94940"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f03e382439332f478d0ef5a44c5eeff036003cd5beab38e21c777f37762cec8f"
     }
   }
