@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-150825-8CC2-oeis-a119690-layman-odd-power-factorial-residue",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of integers $n\\ge 1$ and $k\\ge 0$, put $T_n=n(n+1)/2$. Show that the least nonnegative residue satisfies\n\n$$\n(n!)^{2k+1}\\bmod T_n = \\begin{cases}\n  n & \\text{if } n+1 \\text{ is an odd prime}, \\\\\n  0 & \\text{otherwise}.\n\\end{cases}\n$$",
+          "title": "Layman’s conjecture on odd powers of factorials in OEIS A119690",
+          "value": "The formula classifies the residues of all positive odd powers of a factorial modulo the corresponding triangular number."
+        },
+        "zh": {
+          "statement": "对任意整数 $n\\ge 1$ 和 $k\\ge 0$，令 $T_n=n(n+1)/2$。证明最小非负余数满足\n\n$$\n(n!)^{2k+1}\\bmod T_n = \\begin{cases}\n  n & \\text{若 } n+1 \\text{ 是奇素数}, \\\\\n  0 & \\text{其他情形}.\n\\end{cases}\n$$",
+          "title": "Layman 关于阶乘奇次幂余数的猜想（OEIS A119690）",
+          "value": "该公式给出阶乘的所有正奇次幂对相应三角数取模时的余数分类。"
+        }
+      },
+      "source": {
+        "authors": [
+          "John W. Layman"
+        ],
+        "locator": "OEIS A119690, COMMENTS, John W. Layman’s July 12, 2010 comment beginning “It appears that”. The starting index is 1 (OFFSET).",
+        "path": "README.md",
+        "prior_credit": "The entry’s FORMULA gives the $k=0$ case. Layman conjectured the extension to all odd powers on July 12, 2010. Scott M. Foltz gave a proof for every $k\\ge 0$ in COMMENTS on September 24, 2026. The fixed TrureTuring theorem proves the same residue formula for all $n\\ge 1$ and $k\\ge 0$.",
+        "revision": "ac6967d1644351a1070035482e08cf8be3989f96",
+        "sha256": "b2d70639dc08e19f5e8e26ba18554139ffd73068a725d24568b96b5732d94940"
+      },
+      "state": "preparing",
+      "target_digest": "f03e382439332f478d0ef5a44c5eeff036003cd5beab38e21c777f37762cec8f"
+    }
+  }
 }
